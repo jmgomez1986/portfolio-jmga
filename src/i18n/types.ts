@@ -51,6 +51,8 @@ export interface SiteCopy {
     coreLabel: string;
     coreChips: string[];
     sapLine: string;
+    toolsLabel: string;
+    toolsChips: string[];
   };
   projects: {
     title: string;
