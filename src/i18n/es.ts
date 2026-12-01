@@ -60,7 +60,10 @@ export const es: SiteCopy = {
   projects: {
     title: "Proyectos",
     intro: "Una selección del trabajo que me representa — repositorio y demo para cada uno.",
-    repoLabel: "GitHub",
+    frontendTagsLabel: "Frontend",
+    backendTagsLabel: "Backend",
+    repoFrontendLabel: "GitHub Frontend",
+    repoBackendLabel: "GitHub Backend",
     liveLabel: "Demo",
     placeholderNote: "Ejemplo — reemplazable",
   },

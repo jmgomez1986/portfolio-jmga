@@ -12,17 +12,16 @@ export interface HowIWorkItem {
 export interface ProjectEntry {
   slug: string;
   title: string;
+  subtitle: string;
   description: string;
-  /** Max 4 tags. */
-  tags: string[];
-  repoUrl: string;
+  /** Frontend-side technologies; at least one. */
+  frontendTags: string[];
+  /** Backend-side technologies; may be empty for a frontend-only project. */
+  backendTags: string[];
+  repoFrontendUrl: string;
+  repoBackendUrl: string;
   liveUrl: string;
-  /** Public path to the preview image, or "css" for the built-in placeholder mock. */
-  image?: string;
-  /** Marks user-replaceable example entries. */
-  placeholder?: boolean;
-  /** Editor-facing note shown only in data files, never on the site. */
-  note?: string;
+  image: string;
 }
 
 export interface SiteCopy {
@@ -56,7 +55,10 @@ export interface SiteCopy {
   projects: {
     title: string;
     intro: string;
-    repoLabel: string;
+    frontendTagsLabel: string;
+    backendTagsLabel: string;
+    repoFrontendLabel: string;
+    repoBackendLabel: string;
     liveLabel: string;
     placeholderNote: string;
   };

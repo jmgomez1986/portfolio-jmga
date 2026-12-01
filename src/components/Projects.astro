@@ -1,7 +1,6 @@
 ---
 import { es } from "../i18n/es";
 import SectionHeader from "./SectionHeader.astro";
-import BrowserPreview from "./BrowserPreview.astro";
 import TechIcon from "./TechIcon.astro";
 import projectData from "../data/projects.json";
 import type { ProjectEntry } from "../i18n/types";
@@ -15,37 +14,91 @@ const projects = projectData as ProjectEntry[];
     <p class="intro muted">{es.projects.intro}</p>
 
     <div class="project-list">
-      {
-        projects.map((project, index) => (
-          <article class={`card project-row reveal${index % 2 !== 0 ? " flipped" : ""}`} style={`--reveal-delay: ${index * 110}ms`}>
-            <div class="project-media">
-              {project.image ? (
-                <img loading="lazy" src={project.image} alt={`Vista previa de ${project.title}`} width="720" height="480" />
-              ) : (
-                <BrowserPreview slug={project.slug} />
-              )}
-            </div>
-            <div class="project-info">
-              <h3>{project.title}</h3>
-              {project.placeholder && <p class="placeholder-note muted">{es.projects.placeholderNote}</p>}
-              <p class="desc muted">{project.description}</p>
-              <ul class="tags" role="list">
-                {project.tags.map((tag) => (
-                  <li><TechIcon name={tag} />{tag}</li>
-                ))}
-              </ul>
-              <div class="project-links">
-                <a class="link-arrow" href={project.repoUrl} target="_blank" rel="noopener" aria-label={`${es.projects.repoLabel}: ${project.title}`}>
-                  {es.projects.repoLabel} <span class="arrow" aria-hidden="true">↗</span>
-                </a>
-                <a class="link-arrow" href={project.liveUrl} target="_blank" rel="noopener" aria-label={`${es.projects.liveLabel}: ${project.title}`}>
-                  {es.projects.liveLabel} <span class="arrow" aria-hidden="true">↗</span>
-                </a>
+      {projects.map((project, index) => (
+        <article
+          class={`card project-row reveal${index % 2 !== 0 ? " flipped" : ""}`}
+          style={`--reveal-delay: ${index * 110}ms`}
+        >
+          <div class="project-media">
+            <img
+              loading="lazy"
+              src={project.image}
+              alt={`Vista previa de ${project.title}`}
+              width="720"
+              height="480"
+            />
+          </div>
+          <div class="project-info">
+            <h3>{project.title}</h3>
+            <p class="subtitle">{project.subtitle}</p>
+            <p class="desc muted">{project.description}</p>
+            {project.frontendTags.length > 0 && (
+              <div class="tag-group">
+                <p class="label">{es.projects.frontendTagsLabel}</p>
+                <ul class="tags" role="list">
+                  {project.frontendTags.map((tag) => (
+                    <li>
+                      <TechIcon name={tag} />
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
               </div>
+            )}
+            {project.backendTags.length > 0 && (
+              <div class="tag-group">
+                <p class="label">{es.projects.backendTagsLabel}</p>
+                <ul class="tags" role="list">
+                  {project.backendTags.map((tag) => (
+                    <li>
+                      <TechIcon name={tag} />
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div class="project-links">
+              <a
+                class="link-arrow"
+                href={project.repoFrontendUrl}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${es.projects.repoFrontendLabel}: ${project.title}`}
+              >
+                {es.projects.repoFrontendLabel}{" "}
+                <span class="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+              <a
+                class="link-arrow"
+                href={project.repoBackendUrl}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${es.projects.repoBackendLabel}: ${project.title}`}
+              >
+                {es.projects.repoBackendLabel}{" "}
+                <span class="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+              <a
+                class="link-arrow"
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${es.projects.liveLabel}: ${project.title}`}
+              >
+                {es.projects.liveLabel}{" "}
+                <span class="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
             </div>
-          </article>
-        ))
-      }
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
@@ -74,7 +127,9 @@ const projects = projectData as ProjectEntry[];
     gap: 2rem;
     padding: 1.75rem;
     align-items: center;
-    transition: border-color 160ms ease, transform 160ms ease;
+    transition:
+      border-color 160ms ease,
+      transform 160ms ease;
   }
 
   .project-row:hover {
@@ -83,6 +138,14 @@ const projects = projectData as ProjectEntry[];
 
   .project-info h3 {
     font-size: 1.4rem;
+  }
+
+  /* Subtitle: a readable lede, not a second bold heading. */
+  .subtitle {
+    margin-top: 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.45;
   }
 
   .placeholder-note {
@@ -99,13 +162,21 @@ const projects = projectData as ProjectEntry[];
     max-width: 44ch;
   }
 
+  .tag-group {
+    margin-top: 1.1rem;
+  }
+
+  .tag-group + .tag-group {
+    margin-top: 0.9rem;
+  }
+
   .tags {
     list-style: none;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-top: 1.1rem;
+    margin-top: 0.5rem;
   }
 
   .tags li {
@@ -113,14 +184,19 @@ const projects = projectData as ProjectEntry[];
     align-items: center;
     gap: 0.45rem;
     font-family: var(--font-heading);
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--muted);
-    border: 1px solid var(--border);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
-    padding: 0.25rem 0.7rem;
+    padding: 0.3rem 0.75rem;
+    transition: border-color 160ms ease;
+  }
+
+  .tags li:hover {
+    border-color: var(--accent);
   }
 
   .project-links {
