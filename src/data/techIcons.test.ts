@@ -5,7 +5,11 @@ import projectData from "./projects.json";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
+/** Concepts without an official brand logo stay text-only. */
 const TEXT_ONLY = new Set(["design", "cdk"]);
+
+type TaggedProject = { frontendTags: string[]; backendTags: string[] };
+const projects = projectData as TaggedProject[];
 
 /**
  * Every technology chip and project tag must resolve to an icon file that
@@ -21,11 +25,15 @@ describe("technology icon resolution", () => {
   });
 
   it("resolves every project tag to an existing icon or a whitelisted text-only name", () => {
-    for (const project of projectData) {
-      for (const tag of project.tags) {
+    for (const project of projects) {
+      for (const tag of [...project.frontendTags, ...project.backendTags]) {
         assertIconContract(tag, `project tag "${tag}"`);
       }
     }
+  });
+
+  it("maps a run-together brand label such as TailwindCSS to its icon", () => {
+    expect(resolveTechIcon("TailwindCSS")).toBe("tailwind.svg");
   });
 });
 

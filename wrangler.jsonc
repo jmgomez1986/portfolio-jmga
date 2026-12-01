@@ -1,0 +1,12 @@
+{
+  // Static Astro output: the Worker serves the built site from ./dist.
+  "name": "juan-matias",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  // Workers Previews (beta) runs `npx wrangler preview` on non-production
+  // branches and requires this block even when the preview needs no extra
+  // settings. Assets and compatibility stay at the top level.
+  "previews": {}
+}

@@ -3,6 +3,7 @@
   --bg: #0a0a0b;
   --surface: #121214;
   --border: #1e1e22;
+  --border-strong: #33333b;
   --text: #ededef;
   --muted: #9a9aa3;
   --accent: #7ee787;
@@ -216,10 +217,26 @@ img {
   transition: filter 160ms ease, opacity 160ms ease;
 }
 
+/* Tag stacks carry the core project info, so their brand marks stay in color
+   instead of waiting for a hover that touch users never get. */
+.tags .tech-icon {
+  filter: none;
+  opacity: 1;
+}
+
 .chip:hover .tech-icon,
 .tags li:hover .tech-icon {
   filter: none;
   opacity: 1;
+}
+
+/* Touch devices never fire :hover, so a hover-only reveal would leave the
+   marks permanently faded. Use the input capability, not a screen width. */
+@media (hover: none) {
+  .chip .tech-icon {
+    filter: none;
+    opacity: 1;
+  }
 }
 
 /* Scroll-reveal: hidden only after JS marks the document, so crawlers,
