@@ -84,7 +84,7 @@ const projects = projectData as ProjectEntry[];
                 </span>
               </a>
               <a
-                class="link-arrow"
+                class="link-demo"
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener"
@@ -201,10 +201,35 @@ const projects = projectData as ProjectEntry[];
 
   .project-links {
     display: flex;
+    align-items: center;
     gap: 1.75rem;
     margin-top: 1.5rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--border);
+  }
+
+  /* Demo is the primary action in each row; repo links stay secondary. */
+  .link-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+
+  .link-demo:hover {
+    background: #96f0a0;
+    transform: translateY(-2px);
+  }
+
+  .link-demo .arrow {
+    color: inherit;
   }
 
   /* Alternate media side */
